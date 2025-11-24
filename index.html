@@ -1,0 +1,40 @@
+<script>
+const API_KEY = 'AIzaSyB0BTw8rMmB2fbgDiUBrWTM9VQD6T3nBX8'; 
+    const MODEL = 'models/gemini-2.0-flash';
+
+    async function sendMessage(input) {
+        let userMessage = "Hallo?";
+        const result = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/${MODEL}:generateContent?key=${API_KEY}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  { text: userMessage }
+                ]
+              }
+            ]
+          })
+        }
+      );
+      const data = await result.json();
+
+      try {
+      	const timestamp = Date.now();
+      	let text = data.candidates[0].content.parts[0].text;
+      	//let match = text.match(/```json([\s\S]*?)```/);
+      	//let result = match ? match[1] : "kosong";
+        //let obj = JSON.parse(result);
+      	console.log(timestamp+" - "+obj.result);
+        return text;
+      } catch (e) {
+        return "gagal";
+      }
+    }
+
+</script>
